@@ -138,6 +138,27 @@ Replit can't be used anymore: https://gist.github.com/kyan0045/c5867763f9df50a5f
   And... you're done!
 </details>
 
+## Café menu analyzer
+
+Need a quick summary of what cafés serve most often? The new `tools/menuAnalyzer.js` script uses Playwright to open one or more Google Maps café links, extract the visible menu, and surface the most common dishes (with pricing) while letting you filter by `veg`, `nonveg`, or `drinks`.
+
+```
+# Accept URLs directly
+node tools/menuAnalyzer.js "https://maps.app.goo.gl/example1" "https://maps.app.goo.gl/example2" --filter=veg,drinks --top=10 --out menu-report.json
+
+# Or keep a newline-separated list of Google links in a file
+node tools/menuAnalyzer.js --file cafes.txt --filter=nonveg --top=5
+```
+
+Key options:
+
+- `--filter` limits the result set to `veg`, `nonveg`, `drinks` (combine with commas or leave empty for all items).
+- `--top` controls how many dishes to show per café and in the aggregated leaderboard (default 5).
+- `--out` writes the full JSON payload so you can pipe the data somewhere else.
+- `--wait`/`--timeout` give you control when pages are slow to load; add `--headful` if you need to debug selectors.
+
+Playwright downloads a browser the first time you run the script; this adds ~100 MB, so keep that in mind when deploying to CI.
+
 ## Contributing
 Pull requests & suggestions are always welcome! For major changes, please open an issue/DM me on Discord first (@kyan0045) to discuss what you would like to change and to what extend.
 
